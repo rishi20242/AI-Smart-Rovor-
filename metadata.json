@@ -1,0 +1,6 @@
+{
+  "name": "Pipeline Rover Vision AI",
+  "description": "Mobile rover computer vision inspection system for petroleum pipeline surface crack, corrosion, and coating damage detection.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

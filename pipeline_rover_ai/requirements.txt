@@ -1,0 +1,21 @@
+# Core Vision & Deep Learning
+opencv-python>=4.9.0
+numpy>=1.26.0
+Pillow>=10.2.0
+torch>=2.2.0
+torchvision>=0.17.0
+ultralytics>=8.1.0
+
+# Dashboard & Config
+streamlit>=1.33.0
+PyYAML>=6.0.1
+
+# Reporting & Evaluation
+reportlab>=4.1.0
+scikit-learn>=1.4.0
+
+# Optional Hardware Interface (Serial Rover Bridge)
+pyserial>=3.5
+
+# Testing
+pytest>=8.0.0

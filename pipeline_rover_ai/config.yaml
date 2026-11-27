@@ -1,0 +1,74 @@
+# Pipeline Rover AI Inspection Configuration
+
+camera:
+  source_index: 0
+  width: 1280
+  height: 720
+  fps: 15
+  use_synthetic_fallback: true
+  reconnect_attempts: 3
+  reconnect_delay_sec: 1.0
+
+thermal_camera:
+  enabled: true
+  source_index: 1
+  width: 640
+  height: 480
+  fps: 9
+  colormap: "inferno"        # inferno, hot, jet, bone
+  min_temp_c: 15.0
+  max_temp_c: 75.0
+  hotspot_delta_c: 8.5
+  use_synthetic_fallback: true
+
+image_processing:
+  enable_enhancement: true
+  brightness_delta: 0        # -100 to +100
+  contrast_alpha: 1.1        # 0.5 to 2.5
+  gamma: 1.0                 # 0.4 to 2.2
+  enable_clahe: true
+  clahe_clip_limit: 2.0
+  clahe_grid_size: 8
+  denoise_strength: 3        # 0 (off) to 10
+  quality_gate:
+    min_sharpness_laplacian: 35.0
+    min_brightness: 28.0
+    max_brightness: 230.0
+    min_contrast_std: 14.0
+    max_clipped_ratio: 0.25
+
+detector:
+  model_path: "models/pipeline_yolo.pt"
+  device: "auto"             # auto, cpu, cuda, mps
+  img_size: 640
+  confidence_threshold: 0.55
+  review_threshold: 0.30     # Detections in [review_threshold, confidence_threshold) flagged for human review
+  iou_threshold: 0.45
+  allow_placeholder_fallback: true
+  classes:
+    - crack
+    - corrosion
+    - scratch
+    - coating_damage
+
+agent:
+  dedup_cooldown_sec: 4.0
+  dedup_iou_threshold: 0.50
+  dedup_odometry_delta_m: 0.25
+  save_raw_and_annotated: true
+  output_dir: "inspection_results"
+
+database:
+  sqlite_path: "inspection_results/inspections.db"
+
+rover:
+  mode: "mock"               # mock, serial, ros_bridge
+  serial_port: "/dev/ttyUSB0"
+  baud_rate: 115200
+  max_linear_speed_mps: 0.6
+  max_angular_speed_radps: 1.0
+  watchdog_timeout_sec: 2.5
+
+logging:
+  level: "INFO"
+  log_file: "inspection_results/rover_vision.log"

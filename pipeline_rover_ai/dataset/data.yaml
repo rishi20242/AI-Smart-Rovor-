@@ -1,0 +1,11 @@
+path: ./dataset
+train: images/train
+val: images/val
+test: images/test
+
+nc: 4
+names:
+  0: crack
+  1: corrosion
+  2: scratch
+  3: coating_damage
